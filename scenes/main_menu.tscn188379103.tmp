@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://csm65uiq3fvrc"]
+
+[ext_resource type="Script" uid="uid://pexhrbcnhawj" path="res://scripts/main_menu.gd" id="1_ekxnf"]
+[ext_resource type="FontFile" uid="uid://bqa0kryqx64et" path="res://assets/Asimovian-Regular.ttf" id="1_l6cm7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7ka64"]
+font = ExtResource("1_l6cm7")
+font_size = 124
+font_color = Color(1, 0.88235295, 0.627451, 1)
+outline_size = 329
+outline_color = Color(1, 0.41568628, 0.1254902, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ru7vt"]
+outline_size = 16
+outline_color = Color(0.105882354, 0.105882354, 0.13725491, 1)
+
+[sub_resource type="Animation" id="Animation_ekxnf"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("title:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(224, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("title:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(128, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("subtitle:position:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(448, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("subtitle:position:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(448, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_bqqt6"]
+resource_name = "gp_start"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("title:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(224, -0.25, 0, 0.25, 0, 224, -0.16666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("title:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(128, -0.25, 0, 0.25, 0, -192, -0.16666669, 238.1012, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("subtitle:position:x")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(448, -0.25, 0, 0.25, 0, 448, -0.16666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("subtitle:position:y")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(448, -0.25, 0, 0.25, 0, 704, -0.16666669, -151.94604, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wu84c"]
+_data = {
+&"RESET": SubResource("Animation_ekxnf"),
+&"gp_start": SubResource("Animation_bqqt6")
+}
+
+[node name="main_menu" type="Control" unique_id=2050295811]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ekxnf")
+
+[node name="title" type="Label" parent="." unique_id=1739150365]
+layout_mode = 0
+offset_left = 224.0
+offset_top = 128.0
+offset_right = 928.0
+offset_bottom = 290.75018
+text = "ANUBIS"
+label_settings = SubResource("LabelSettings_7ka64")
+horizontal_alignment = 1
+
+[node name="subtitle" type="Label" parent="." unique_id=28470139]
+layout_mode = 0
+offset_left = 448.0
+offset_top = 448.0
+offset_right = 704.0
+offset_bottom = 480.00018
+text = "Press Space or Up to begin"
+label_settings = SubResource("LabelSettings_ru7vt")
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="anim" type="AnimationPlayer" parent="." unique_id=1949751461]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_wu84c")
