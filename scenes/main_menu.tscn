@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://pexhrbcnhawj" path="res://scripts/main_menu.gd" id="1_ekxnf"]
 [ext_resource type="FontFile" uid="uid://bqa0kryqx64et" path="res://assets/Asimovian-Regular.ttf" id="1_l6cm7"]
+[ext_resource type="Texture2D" uid="uid://bvfoatiorgkwr" path="res://assets/copyright.svg" id="3_bqqt6"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_7ka64"]
 font = ExtResource("1_l6cm7")
@@ -168,6 +169,20 @@ _data = {
 font = ExtResource("1_l6cm7")
 font_size = 43
 
+[sub_resource type="LabelSettings" id="LabelSettings_gx72q"]
+font = ExtResource("1_l6cm7")
+font_size = 13
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7ka64"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ru7vt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x4duf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l4s4u"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gx72q"]
+
 [node name="main_menu" type="Control" unique_id=2050295811]
 layout_mode = 3
 anchors_preset = 15
@@ -199,6 +214,21 @@ label_settings = SubResource("LabelSettings_l4s4u")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="copyright_button" type="Button" parent="title" unique_id=1298424686]
+self_modulate = Color(1, 1, 1, 0)
+z_index = 24
+layout_mode = 0
+offset_left = -224.0
+offset_top = -128.0
+offset_right = -160.0
+offset_bottom = -64.0
+
+[node name="Copyright" type="Sprite2D" parent="title" unique_id=1886143916]
+z_index = 22
+position = Vector2(-192, -96)
+scale = Vector2(0.213, 0.213)
+texture = ExtResource("3_bqqt6")
+
 [node name="subtitle" type="Label" parent="." unique_id=28470139]
 layout_mode = 0
 offset_left = 384.0
@@ -225,3 +255,148 @@ text = "500m"
 label_settings = SubResource("LabelSettings_x4duf")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="credit" type="ColorRect" parent="." unique_id=1383798487]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 192.0
+offset_top = 96.0
+offset_right = 960.0
+offset_bottom = 544.0
+color = Color(0.105882354, 0.105882354, 0.13725491, 1)
+
+[node name="credit_container" type="ScrollContainer" parent="credit" unique_id=1395701470]
+unique_name_in_owner = true
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 736.0
+offset_bottom = 352.0
+draw_focus_border = true
+
+[node name="credit_label" type="Label" parent="credit/credit_container" unique_id=40465670]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Godot Engine:
+godotengine.org/license
+
+Font:
+Copyright 2024 The Asimovian Project Authors (https://github.com/carolinashort/asimovian)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+\"Font Software\" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+\"Reserved Font Name\" refers to any names specified as such after the
+copyright statement(s).
+
+\"Original Version\" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+\"Modified Version\" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+\"Author\" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+"
+label_settings = SubResource("LabelSettings_gx72q")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="close_button" type="Button" parent="credit" unique_id=1636147416]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 320.0
+offset_top = 384.0
+offset_right = 448.0
+offset_bottom = 416.0
+theme_override_fonts/font = ExtResource("1_l6cm7")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxEmpty_7ka64")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ru7vt")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_x4duf")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_l4s4u")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_gx72q")
+text = "CLOSE"
+
+[connection signal="pressed" from="title/copyright_button" to="." method="_on_copyright_button_pressed"]
+[connection signal="pressed" from="credit/close_button" to="." method="_on_close_button_pressed"]

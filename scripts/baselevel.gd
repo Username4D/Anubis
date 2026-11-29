@@ -62,7 +62,7 @@ func new_bg_part():
 
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("ui_up"):
-		if !started: 
+		if !started and %main_menu.can_start: 
 			$player.process_mode = Node.PROCESS_MODE_INHERIT
 
 
