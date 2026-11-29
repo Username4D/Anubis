@@ -10,7 +10,13 @@ font_color = Color(1, 0.88235295, 0.627451, 1)
 outline_size = 329
 outline_color = Color(1, 0.41568628, 0.1254902, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_l4s4u"]
+font = ExtResource("1_l6cm7")
+font_size = 23
+font_color = Color(1, 0.41568628, 0.1254902, 1)
+
 [sub_resource type="LabelSettings" id="LabelSettings_ru7vt"]
+font_size = 21
 outline_size = 16
 outline_color = Color(0.105882354, 0.105882354, 0.13725491, 1)
 
@@ -45,8 +51,8 @@ tracks/2/path = NodePath("subtitle:position:x")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(448, -0.25, 0, 0.25, 0),
+"handle_modes": PackedInt32Array(2),
+"points": PackedFloat32Array(384, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
 tracks/3/type = "bezier"
@@ -56,8 +62,30 @@ tracks/3/path = NodePath("subtitle:position:y")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"handle_modes": PackedInt32Array(0),
+"handle_modes": PackedInt32Array(2),
 "points": PackedFloat32Array(448, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("distance_display:position:x")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("distance_display:position:y")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(672, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
 
@@ -82,7 +110,7 @@ tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "handle_modes": PackedInt32Array(0, 2),
-"points": PackedFloat32Array(128, -0.25, 0, 0.25, 0, -192, -0.16666669, 238.1012, 0, 0),
+"points": PackedFloat32Array(128, -0.25, 0, 0.25, 0, -192, -0.167, 238.191, 0, 0),
 "times": PackedFloat32Array(0, 1)
 }
 tracks/2/type = "bezier"
@@ -92,8 +120,8 @@ tracks/2/path = NodePath("subtitle:position:x")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"handle_modes": PackedInt32Array(0, 2),
-"points": PackedFloat32Array(448, -0.25, 0, 0.25, 0, 448, -0.16666667, 0, 0, 0),
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(384, 0, 0, 0.16666667, 10.666667, 384, -0.16666667, 0, 0, 0),
 "times": PackedFloat32Array(0, 1)
 }
 tracks/3/type = "bezier"
@@ -103,8 +131,30 @@ tracks/3/path = NodePath("subtitle:position:y")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
+"handle_modes": PackedInt32Array(2, 2),
+"points": PackedFloat32Array(448, 0, 0, 0.16666667, 42.666668, 704, -0.16666667, -42.666668, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("distance_display:position:x")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
 "handle_modes": PackedInt32Array(0, 2),
-"points": PackedFloat32Array(448, -0.25, 0, 0.25, 0, 704, -0.16666669, -151.94604, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.16666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("distance_display:position:y")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(672, -0.25, 0, 0.25, 0, 584, -0.16666667, 14.666667, 0, 0),
 "times": PackedFloat32Array(0, 1)
 }
 
@@ -113,6 +163,10 @@ _data = {
 &"RESET": SubResource("Animation_ekxnf"),
 &"gp_start": SubResource("Animation_bqqt6")
 }
+
+[sub_resource type="LabelSettings" id="LabelSettings_x4duf"]
+font = ExtResource("1_l6cm7")
+font_size = 43
 
 [node name="main_menu" type="Control" unique_id=2050295811]
 layout_mode = 3
@@ -133,11 +187,23 @@ text = "ANUBIS"
 label_settings = SubResource("LabelSettings_7ka64")
 horizontal_alignment = 1
 
+[node name="highscore" type="Label" parent="title" unique_id=431319743]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 128.0
+offset_top = 160.0
+offset_right = 576.0
+offset_bottom = 192.0
+text = "PB: 400m"
+label_settings = SubResource("LabelSettings_l4s4u")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="subtitle" type="Label" parent="." unique_id=28470139]
 layout_mode = 0
-offset_left = 448.0
+offset_left = 384.0
 offset_top = 448.0
-offset_right = 704.0
+offset_right = 768.00037
 offset_bottom = 480.00018
 text = "Press Space or Up to begin"
 label_settings = SubResource("LabelSettings_ru7vt")
@@ -147,3 +213,15 @@ vertical_alignment = 2
 [node name="anim" type="AnimationPlayer" parent="." unique_id=1949751461]
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_wu84c")
+
+[node name="distance_display" type="Label" parent="." unique_id=1739879427]
+unique_name_in_owner = true
+z_index = 9
+layout_mode = 0
+offset_top = 672.0
+offset_right = 1152.0
+offset_bottom = 736.0
+text = "500m"
+label_settings = SubResource("LabelSettings_x4duf")
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -17,6 +17,9 @@ func _physics_process(delta: float) -> void:
 		%bg_parts.get_children()[0].queue_free()
 
 func _ready() -> void:
+	var save = FileAccess.open("user://dat.dat", FileAccess.READ)
+	if save:
+		%main_menu.highscore = save.get_var()
 	$camera/bg.visible = true
 	new_part()
 	new_part()
@@ -38,6 +41,7 @@ func _process(delta: float) -> void:
 			%player_trail.remove_point(0)
 			%player_trail.remove_point(len(%player_trail.points) - 1)
 			%player_trail.add_point(%player.position)
+	%main_menu.distance = floori((%player.position.x - 256) / 200)
 
 
 func _on_player_request_trail_point() -> void:
@@ -60,3 +64,8 @@ func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("ui_up"):
 		if !started: 
 			$player.process_mode = Node.PROCESS_MODE_INHERIT
+
+
+func _on_player_death() -> void:
+	FileAccess.open("user://dat.dat", FileAccess.WRITE).store_var(floori((%player.position.x - 256) / 200))
+	print("s")
