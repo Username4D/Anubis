@@ -53,3 +53,4 @@ unique_name_in_owner = true
 
 [connection signal="death" from="player" to="." method="_on_player_death"]
 [connection signal="request_trail_point" from="player" to="." method="_on_player_request_trail_point"]
+[connection signal="retry" from="CanvasLayer/main_menu" to="." method="_on_main_menu_retry"]

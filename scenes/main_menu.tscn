@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://pexhrbcnhawj" path="res://scripts/main_menu.gd" id="1_ekxnf"]
 [ext_resource type="FontFile" uid="uid://bqa0kryqx64et" path="res://assets/Asimovian-Regular.ttf" id="1_l6cm7"]
 [ext_resource type="Texture2D" uid="uid://bvfoatiorgkwr" path="res://assets/copyright.svg" id="3_bqqt6"]
+[ext_resource type="Texture2D" uid="uid://yqkj1g10s53q" path="res://assets/loop-1.svg" id="4_wu84c"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_7ka64"]
 font = ExtResource("1_l6cm7")
@@ -89,6 +90,28 @@ tracks/5/keys = {
 "points": PackedFloat32Array(672, -0.25, 0, 0.25, 0),
 "times": PackedFloat32Array(0)
 }
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("retry:position:x")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(512, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/7/type = "bezier"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("retry:position:y")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(736, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
 
 [sub_resource type="Animation" id="Animation_bqqt6"]
 resource_name = "gp_start"
@@ -159,10 +182,36 @@ tracks/5/keys = {
 "times": PackedFloat32Array(0, 1)
 }
 
+[sub_resource type="Animation" id="Animation_wu84c"]
+resource_name = "show_retry"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("retry:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(512, -0.25, 0, 0.25, 0, 512, -0.16666667, 0, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("retry:position:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(736, -0.25, 0, 0.53333336, 125, 256, -0.16666667, 80, 0, 0),
+"times": PackedFloat32Array(0, 1)
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_wu84c"]
 _data = {
 &"RESET": SubResource("Animation_ekxnf"),
-&"gp_start": SubResource("Animation_bqqt6")
+&"gp_start": SubResource("Animation_bqqt6"),
+&"show_retry": SubResource("Animation_wu84c")
 }
 
 [sub_resource type="LabelSettings" id="LabelSettings_x4duf"]
@@ -182,6 +231,42 @@ font_size = 13
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_l4s4u"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gx72q"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7ka64"]
+bg_color = Color(1, 0.41568628, 0.1254902, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.105882354, 0.105882354, 0.13725491, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wu84c"]
+bg_color = Color(1, 0.41568628, 0.1254902, 1)
+border_width_left = 16
+border_width_top = 16
+border_width_right = 16
+border_width_bottom = 16
+border_color = Color(0.105882354, 0.105882354, 0.13725491, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8ln24"]
+bg_color = Color(1, 0.41568628, 0.1254902, 1)
+border_width_left = 12
+border_width_top = 12
+border_width_right = 12
+border_width_bottom = 12
+border_color = Color(0.105882354, 0.105882354, 0.13725491, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
 
 [node name="main_menu" type="Control" unique_id=2050295811]
 layout_mode = 3
@@ -398,5 +483,24 @@ theme_override_styles/disabled = SubResource("StyleBoxEmpty_l4s4u")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_gx72q")
 text = "CLOSE"
 
+[node name="retry" type="Button" parent="." unique_id=555291550]
+layout_mode = 0
+offset_left = 512.0
+offset_top = 736.0
+offset_right = 640.0
+offset_bottom = 864.00024
+theme_override_styles/normal = SubResource("StyleBoxFlat_7ka64")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_wu84c")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8ln24")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_7ka64")
+theme_override_styles/focus = SubResource("StyleBoxFlat_7ka64")
+
+[node name="Loop1" type="Sprite2D" parent="retry" unique_id=2072115263]
+self_modulate = Color(1, 0.88235295, 0.627451, 1)
+position = Vector2(63.999996, 63.999996)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_wu84c")
+
 [connection signal="pressed" from="title/copyright_button" to="." method="_on_copyright_button_pressed"]
 [connection signal="pressed" from="credit/close_button" to="." method="_on_close_button_pressed"]
+[connection signal="pressed" from="retry" to="." method="_on_retry_pressed"]

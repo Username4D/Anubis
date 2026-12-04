@@ -6,6 +6,7 @@ var position_buffer = 800
 var bg_position_buffer = 0
 var started = false
 
+var score = 0
 func _physics_process(delta: float) -> void:
 	$camera.position.x = $player.position.x + 200
 	$bg_parts.position.x = $camera.position.x / 2
@@ -19,7 +20,9 @@ func _physics_process(delta: float) -> void:
 func _ready() -> void:
 	var save = FileAccess.open("user://dat.dat", FileAccess.READ)
 	if save:
-		%main_menu.highscore = save.get_var()
+		score = save.get_var()
+		%main_menu.highscore = score
+		print(score)
 	$camera/bg.visible = true
 	new_part()
 	new_part()
@@ -67,5 +70,9 @@ func _input(event: InputEvent) -> void:
 
 
 func _on_player_death() -> void:
-	FileAccess.open("user://dat.dat", FileAccess.WRITE).store_var(floori((%player.position.x - 256) / 200))
-	print("s")
+	if floori((%player.position.x - 256) / 200) > score:
+		FileAccess.open("user://dat.dat", FileAccess.WRITE).store_var(floori((%player.position.x - 256) / 200))
+	%main_menu.show_retry()
+
+func _on_main_menu_retry() -> void:
+	get_tree().change_scene_to_file("res://scenes/baselevel.tscn")

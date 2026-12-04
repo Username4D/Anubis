@@ -29,3 +29,12 @@ func _ready() -> void:
 func _on_close_button_pressed() -> void:
 	%credit.visible = false
 	can_start = true
+
+signal retry
+
+func show_retry():
+	$anim.play("show_retry")
+
+
+func _on_retry_pressed() -> void:
+	retry.emit()
