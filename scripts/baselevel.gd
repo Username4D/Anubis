@@ -1,6 +1,6 @@
 extends Node2D
 
-const level_amount = 6
+const level_amount = 15
 const bg_amount = 6
 var position_buffer = 800
 var bg_position_buffer = 0
